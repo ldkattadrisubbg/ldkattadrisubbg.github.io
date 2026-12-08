@@ -1,0 +1,244 @@
+/* ===== DASAR HALAMAN ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f7f4;
+  padding-bottom: 80px;
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: #1b5e3a;
+  color: white;
+  padding: 15px 30px;
+}
+
+/* Logo + nama LDK */
+.merek {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.merek img {
+  height: 64px;
+  background-color: white;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.merek h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+nav {
+  margin-top: 12px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+/* ===== BAGIAN ISI ===== */
+section {
+  padding: 20px 30px;
+}
+
+/* ===== TOMBOL ===== */
+.tombol {
+  display: inline-block;
+  background-color: #1b5e3a;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.tombol:hover {
+  background-color: #2e7d4f;
+}
+
+/* ===== KARTU ===== */
+.kartu {
+  display: inline-block;
+  width: 260px;
+  vertical-align: top;
+  background-color: white;
+  padding: 15px;
+  margin: 10px 10px 0 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.kartu:hover {
+  border-color: #1b5e3a;
+  transform: translateY(-5px);
+}
+
+.kartu .tombol {
+  margin: 5px 5px 0 0;
+}
+
+.tombol, .kartu {
+  transition: 0.3s;
+}
+
+/* ===== FOTO ===== */
+/* Foto besar di bagian sambutan */
+.foto-banner {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+/* Foto di dalam kartu */
+.foto-kartu {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+}
+
+/* Galeri foto */
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.galeri figure {
+  margin: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.galeri img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.galeri figcaption {
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+/* ===== PETA LOKASI ===== */
+.peta {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* ===== FORMULIR PENDAFTARAN ===== */
+.formulir {
+  max-width: 500px;
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.formulir label {
+  display: block;
+  font-weight: bold;
+  margin-top: 12px;
+  margin-bottom: 5px;
+}
+
+.formulir input,
+.formulir select,
+.formulir textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.formulir button {
+  margin-top: 20px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background-color: #1b5e3a;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 30px;
+}
+
+/* ===== TOMBOL WHATSAPP MELAYANG ===== */
+.tombol-wa {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background-color: #25d366;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===== TAMPILAN HP (layar kecil) ===== */
+@media (max-width: 600px) {
+
+  header {
+    padding: 15px;
+  }
+
+  .merek img {
+    height: 48px;
+  }
+
+  .merek h1 {
+    font-size: 22px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 5px 10px 5px 0;
+  }
+
+  section {
+    padding: 15px;
+  }
+
+  .kartu {
+    width: 100%;
+    box-sizing: border-box;
+    margin-right: 0;
+  }
+
+  .foto-kartu {
+    height: 200px;
+  }
+
+  .tombol-wa {
+    padding: 8px 14px;
+    font-size: 14px;
+    right: 12px;
+    bottom: 12px;
+  }
+}

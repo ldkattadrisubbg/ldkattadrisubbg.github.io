@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran - LDK Attadris UBBG</title>
+  <link rel="icon" href="img/logo-ldk.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. HEADER (sama di semua halaman) -->
+  <header>
+    <a href="index.html" class="merek">
+      <img src="img/logo-ldk.png" alt="Logo LDK Attadris">
+      <h1>LDK Attadris</h1>
+    </a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="pengurus.html">Pengurus</a>
+      <a href="kegiatan.html">Kegiatan</a>
+      <a href="pendaftaran.html">Pendaftaran</a>
+      <a href="kontak.html">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- 2. JUDUL -->
+  <section>
+    <h2>Formulir Pendaftaran</h2>
+    <p>Isi data di bawah ini. Setelah menekan <strong>Kirim</strong>, WhatsApp akan terbuka
+       dan kamu tinggal menekan tombol kirim di WhatsApp.</p>
+  </section>
+
+  <!-- 3. FORMULIR -->
+  <section>
+    <form id="formDaftar" class="formulir">
+
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" required>
+
+      <label for="nim">NIM</label>
+      <input type="text" id="nim" required>
+
+      <label for="prodi">Program Studi</label>
+      <input type="text" id="prodi" required>
+
+      <label for="leting">Leting / Angkatan</label>
+      <input type="text" id="leting" placeholder="2025" required>
+
+      <label for="hp">Nomor WhatsApp</label>
+      <input type="text" id="hp" placeholder="08xxxxxxxxxx" required>
+
+      <label for="jenis">Daftar Sebagai</label>
+      <select id="jenis" required>
+        <option value="">-- Pilih --</option>
+        <option>Anggota</option>
+        <option>Pengurus</option>
+      </select>
+
+      <label for="divisi">Divisi Pilihan (khusus pengurus)</label>
+      <select id="divisi">
+        <option value="-">-- Tidak ada --</option>
+        <option>Humas</option>
+        <option>BPSDM</option>
+        <option>Syiar &amp; Dakwah</option>
+        <option>Infokom</option>
+      </select>
+
+      <label for="alasan">Alasan Bergabung</label>
+      <textarea id="alasan" rows="4" required></textarea>
+
+      <button type="submit" class="tombol">Kirim Pendaftaran</button>
+    </form>
+  </section>
+
+  <!-- FOOTER (sama di semua halaman) -->
+  <footer>
+    <p>&copy; 2026 LDK Attadris UBBG</p>
+  </footer>
+
+  <!-- TOMBOL WHATSAPP -->
+  <a href="https://wa.me/6282160004210" class="tombol-wa" target="_blank">Chat WA</a>
+
+  <!-- JAVASCRIPT: kirim data ke WhatsApp -->
+  <script>
+    document.getElementById("formDaftar").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var pesan =
+        "Assalamu'alaikum, saya ingin mendaftar LDK Attadris.\n\n" +
+        "Nama: " + document.getElementById("nama").value + "\n" +
+        "NIM: " + document.getElementById("nim").value + "\n" +
+        "Prodi: " + document.getElementById("prodi").value + "\n" +
+        "Leting: " + document.getElementById("leting").value + "\n" +
+        "No. WA: " + document.getElementById("hp").value + "\n" +
+        "Daftar sebagai: " + document.getElementById("jenis").value + "\n" +
+        "Divisi pilihan: " + document.getElementById("divisi").value + "\n" +
+        "Alasan: " + document.getElementById("alasan").value;
+
+      var link = "https://wa.me/6282160004210?text=" + encodeURIComponent(pesan);
+      window.open(link, "_blank");
+    });
+  </script>
+
+</body>
+</html>
