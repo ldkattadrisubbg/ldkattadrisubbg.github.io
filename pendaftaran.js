@@ -63,7 +63,7 @@ async function aturFormulir() {
         form.reset();
         form.hidden = true;
         tampilkanPesan(kotakInfo, "sukses",
-          "Alhamdulillah, pendaftaranmu sudah kami terima. Pengurus BPSDM akan menghubungimu lewat WhatsApp.");
+          "Alhamdulillah, pendaftaranmu sudah kami terima. Setelah seleksi, pengurus BPSDM akan mengirim link grup WhatsApp ke nomormu. Pastikan nomor WA yang kamu isi aktif ya.");
       } else {
         tampilkanPesan(kotakInfo, "gagal", hasil.pesan || "Pendaftaran gagal dikirim. Coba lagi.");
       }
