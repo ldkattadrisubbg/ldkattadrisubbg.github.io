@@ -178,10 +178,17 @@ $("pilihFile").addEventListener("change", async (e) => {
     return;
   }
 
-  barisSiapUnggah = susunData(tabel);
+  const semua = susunData(tabel);
+  barisSiapUnggah = semua.filter((d) => nomorHpValid(d.hp));
+  const salahNomor = semua.length - barisSiapUnggah.length;
   if (barisSiapUnggah.length === 0) {
-    pesan($("pesanPanel"), "gagal", "Tidak ada data yang terbaca. Pastikan ada kolom Nama dan No WA.");
+    pesan($("pesanPanel"), "gagal", salahNomor > 0
+      ? "Kolom No WA tidak berisi nomor HP (harus diawali 08 atau 628). Periksa judul dan isi kolom No WA."
+      : "Tidak ada data yang terbaca. Pastikan ada kolom Nama dan No WA.");
     return;
+  }
+  if (salahNomor > 0) {
+    pesan($("pesanPanel"), "gagal", salahNomor + " baris dilewati karena No WA bukan nomor HP (harus diawali 08 atau 628).");
   }
 
   const tbody = $("tabelPratinjau").querySelector("tbody");
@@ -234,9 +241,13 @@ function bacaCsv(teks) {
 function susunData(tabel) {
   if (!tabel || tabel.length < 2) return [];
   const judul = tabel[0].map((j) => String(j).toLowerCase().trim());
-  const cari = (kata) => judul.findIndex((j) => kata.some((k) => j.indexOf(k) >= 0));
+  // Cocokkan per kata, supaya "Waktu" tidak dikira kolom "WA"
+  const cari = (kata) => judul.findIndex((j) => {
+    const kataJudul = j.split(/[^a-z0-9]+/).filter(Boolean);
+    return kata.some((k) => kataJudul.indexOf(k) >= 0);
+  });
   let iNama = cari(["nama"]);
-  let iHp = cari(["wa", "hp", "telepon", "telp", "nomor"]);
+  let iHp = cari(["wa", "whatsapp", "hp", "telepon", "telp", "nomor"]);
   let iJenis = cari(["jenis", "sebagai", "status", "jabatan"]);
   let iDivisi = cari(["divisi", "bidang"]);
   if (iNama < 0 || iHp < 0) { iNama = 0; iHp = 1; iJenis = 2; iDivisi = 3; }
@@ -249,6 +260,12 @@ function susunData(tabel) {
       divisi: iDivisi >= 0 ? String(r[iDivisi] || "").trim() || "-" : "-"
     }))
     .filter((d) => d.nama && d.hp);
+}
+
+// Nomor HP Indonesia: 08..., 628..., atau 8... (10-15 angka)
+function nomorHpValid(hp) {
+  const angka = String(hp).replace(/[^0-9]/g, "");
+  return /^(08|628|8)[0-9]{7,13}$/.test(angka);
 }
 
 $("tombolUnggah").addEventListener("click", async () => {
