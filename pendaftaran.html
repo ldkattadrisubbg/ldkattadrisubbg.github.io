@@ -28,38 +28,40 @@
   <!-- 2. JUDUL -->
   <section>
     <h2>Formulir Pendaftaran</h2>
-    <p>Isi data di bawah ini. Setelah menekan <strong>Kirim</strong>, WhatsApp akan terbuka
-       dan kamu tinggal menekan tombol kirim di WhatsApp.</p>
+    <p>Isi data di bawah ini dengan benar. Data hanya dipakai pengurus untuk keperluan rekrutmen LDK Attadris.</p>
   </section>
 
   <!-- 3. FORMULIR -->
   <section>
+    <!-- Kotak pesan: muncul saat pendaftaran ditutup / berhasil / gagal -->
+    <div id="infoPendaftaran" class="pesan" hidden></div>
+
     <form id="formDaftar" class="formulir">
 
       <label for="nama">Nama Lengkap</label>
-      <input type="text" id="nama" required>
+      <input type="text" id="nama" name="nama" maxlength="100" required>
 
       <label for="nim">NIM</label>
-      <input type="text" id="nim" required>
+      <input type="text" id="nim" name="nim" maxlength="30" required>
 
       <label for="prodi">Program Studi</label>
-      <input type="text" id="prodi" required>
+      <input type="text" id="prodi" name="prodi" maxlength="100" required>
 
       <label for="leting">Leting / Angkatan</label>
-      <input type="text" id="leting" placeholder="2025" required>
+      <input type="text" id="leting" name="leting" placeholder="2025" maxlength="10" required>
 
       <label for="hp">Nomor WhatsApp</label>
-      <input type="text" id="hp" placeholder="08xxxxxxxxxx" required>
+      <input type="tel" id="hp" name="hp" placeholder="08xxxxxxxxxx" maxlength="20" required>
 
       <label for="jenis">Daftar Sebagai</label>
-      <select id="jenis" required>
+      <select id="jenis" name="jenis" required>
         <option value="">-- Pilih --</option>
         <option>Anggota</option>
         <option>Pengurus</option>
       </select>
 
       <label for="divisi">Divisi Pilihan (khusus pengurus)</label>
-      <select id="divisi">
+      <select id="divisi" name="divisi">
         <option value="-">-- Tidak ada --</option>
         <option>Humas</option>
         <option>BPSDM</option>
@@ -68,9 +70,12 @@
       </select>
 
       <label for="alasan">Alasan Bergabung</label>
-      <textarea id="alasan" rows="4" required></textarea>
+      <textarea id="alasan" name="alasan" rows="4" maxlength="1000" required></textarea>
 
-      <button type="submit" class="tombol">Kirim Pendaftaran</button>
+      <!-- Jebakan bot: kolom ini disembunyikan, manusia tidak mengisinya -->
+      <input type="text" name="website" class="jebakan" tabindex="-1" autocomplete="off">
+
+      <button type="submit" class="tombol" id="tombolKirim">Kirim Pendaftaran</button>
     </form>
   </section>
 
@@ -82,26 +87,9 @@
   <!-- TOMBOL WHATSAPP -->
   <a href="https://wa.me/6282160004210" class="tombol-wa" target="_blank">Chat WA</a>
 
-  <!-- JAVASCRIPT: kirim data ke WhatsApp -->
-  <script>
-    document.getElementById("formDaftar").addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      var pesan =
-        "Assalamu'alaikum, saya ingin mendaftar LDK Attadris.\n\n" +
-        "Nama: " + document.getElementById("nama").value + "\n" +
-        "NIM: " + document.getElementById("nim").value + "\n" +
-        "Prodi: " + document.getElementById("prodi").value + "\n" +
-        "Leting: " + document.getElementById("leting").value + "\n" +
-        "No. WA: " + document.getElementById("hp").value + "\n" +
-        "Daftar sebagai: " + document.getElementById("jenis").value + "\n" +
-        "Divisi pilihan: " + document.getElementById("divisi").value + "\n" +
-        "Alasan: " + document.getElementById("alasan").value;
-
-      var link = "https://wa.me/6282160004210?text=" + encodeURIComponent(pesan);
-      window.open(link, "_blank");
-    });
-  </script>
+  <!-- Kirim formulir ke Google Sheet + cek status BUKA/TUTUP -->
+  <script src="config.js"></script>
+  <script src="pendaftaran.js"></script>
 
 </body>
 </html>

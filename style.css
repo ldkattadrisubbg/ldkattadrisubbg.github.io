@@ -1,4 +1,9 @@
 /* ===== DASAR HALAMAN ===== */
+/* Elemen bertanda hidden selalu disembunyikan */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -240,5 +245,174 @@ footer {
     font-size: 14px;
     right: 12px;
     bottom: 12px;
+  }
+}
+
+/* ===== STATUS PENDAFTARAN ===== */
+/* Tombol saat pendaftaran ditutup */
+.tombol-mati {
+  background-color: #9e9e9e;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Kotak pesan di halaman Pendaftaran */
+.pesan {
+  max-width: 500px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.pesan-sukses {
+  background-color: #e6f4ea;
+  border: 1px solid #1b5e3a;
+  color: #1b5e3a;
+}
+
+.pesan-tutup {
+  background-color: #fff4e5;
+  border: 1px solid #b26a00;
+  color: #7a4800;
+}
+
+.pesan-gagal {
+  background-color: #fdecea;
+  border: 1px solid #b3261e;
+  color: #8c1d18;
+}
+
+/* Kolom jebakan bot, disembunyikan dari manusia */
+.jebakan {
+  position: absolute;
+  left: -9999px;
+}
+
+.formulir button:disabled {
+  background-color: #9e9e9e;
+  cursor: wait;
+}
+
+/* ===== HALAMAN ADMIN ===== */
+.hal-admin section {
+  max-width: 1000px;
+}
+
+.panel {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: #1b5e3a;
+}
+
+.kecil {
+  font-size: 13px;
+  color: #666;
+}
+
+.lencana {
+  display: inline-block;
+  background-color: #1b5e3a;
+  color: white;
+  font-size: 13px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  vertical-align: middle;
+}
+
+.teks-buka { color: #1b5e3a; }
+.teks-tutup { color: #b3261e; }
+
+.formulir.polos {
+  border: none;
+  padding: 0;
+  max-width: 600px;
+}
+
+.hal-admin .pesan {
+  margin: 15px 30px 0;
+}
+
+#layarLogin .formulir {
+  margin: 30px auto;
+}
+
+#layarLogin .pesan {
+  margin: 15px 0 0;
+}
+
+/* Tabel data */
+.tabel-gulir {
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabel th {
+  background-color: #1b5e3a;
+  color: white;
+  text-align: left;
+  padding: 8px;
+  white-space: nowrap;
+}
+
+.tabel td {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 8px;
+  vertical-align: top;
+}
+
+.tabel tbody tr:nth-child(even) {
+  background-color: #f7faf8;
+}
+
+button.tombol {
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button.tombol:disabled {
+  background-color: #9e9e9e;
+  cursor: wait;
+}
+
+.tombol-undang {
+  background-color: #25d366;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.tombol-undang:hover {
+  background-color: #1da851;
+}
+
+.tombol-bahaya {
+  background-color: #b3261e;
+  margin-top: 10px;
+}
+
+.tombol-bahaya:hover {
+  background-color: #8c1d18;
+}
+
+@media (max-width: 600px) {
+  .hal-admin .pesan {
+    margin: 15px 15px 0;
+  }
+
+  .panel {
+    padding: 14px;
   }
 }

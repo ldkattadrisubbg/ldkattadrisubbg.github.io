@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin - LDK Attadris UBBG</title>
+  <link rel="icon" href="img/logo-ldk.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="hal-admin">
+
+  <!-- HEADER ADMIN -->
+  <header>
+    <a href="index.html" class="merek">
+      <img src="img/logo-ldk.png" alt="Logo LDK Attadris">
+      <h1>Admin LDK</h1>
+    </a>
+    <nav>
+      <a href="index.html">Lihat Website</a>
+      <a href="#" id="tombolKeluar" hidden>Keluar</a>
+    </nav>
+  </header>
+
+  <!-- ========== 1. LAYAR LOGIN ========== -->
+  <section id="layarLogin">
+    <form id="formLogin" class="formulir">
+      <h2>Masuk Admin</h2>
+      <p>Halaman ini khusus pengurus yang ditunjuk.</p>
+      <label for="sandi">Kata Sandi</label>
+      <input type="password" id="sandi" autocomplete="current-password" required>
+      <button type="submit" class="tombol" id="tombolMasuk">Masuk</button>
+      <div id="pesanLogin" class="pesan" hidden></div>
+    </form>
+  </section>
+
+  <!-- ========== 2. PANEL ADMIN (muncul setelah login) ========== -->
+  <div id="panelAdmin" hidden>
+
+    <div id="pesanPanel" class="pesan" hidden></div>
+
+    <!-- 2a. Status pendaftaran -->
+    <section>
+      <div class="panel">
+        <h2>1. Status Pendaftaran</h2>
+        <p>Sekarang: <strong id="teksStatus">-</strong></p>
+        <button class="tombol" id="tombolStatus">-</button>
+        <p class="kecil">Saat ditutup, tombol "Daftar Sekarang" di Beranda berubah abu-abu dan formulir tidak bisa diisi.</p>
+      </div>
+    </section>
+
+    <!-- 2b. Link grup WA -->
+    <section>
+      <div class="panel">
+        <h2>2. Link Grup WhatsApp</h2>
+        <p class="kecil">Buat grup di WhatsApp, buka info grup, pilih <em>Undang lewat link</em>, lalu salin link-nya ke sini.</p>
+        <form id="formLink" class="formulir polos">
+          <label for="linkAnggota">Link grup anggota baru</label>
+          <input type="url" id="linkAnggota" placeholder="https://chat.whatsapp.com/...">
+          <label for="linkPengurus">Link grup pengurus baru</label>
+          <input type="url" id="linkPengurus" placeholder="https://chat.whatsapp.com/...">
+          <button type="submit" class="tombol">Simpan Link</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2c. Pendaftar dari formulir -->
+    <section>
+      <div class="panel">
+        <h2>3. Pendaftar Masuk <span class="lencana" id="jumlahPendaftar">0</span></h2>
+        <div class="tabel-gulir">
+          <table class="tabel" id="tabelPendaftar">
+            <thead><tr><th>Waktu</th><th>Nama</th><th>NIM</th><th>Prodi</th><th>Leting</th><th>No. WA</th><th>Sebagai</th><th>Divisi</th><th>Alasan</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2d. Unggah daftar anggota/pengurus baru -->
+    <section>
+      <div class="panel">
+        <h2>4. Unggah Daftar Anggota &amp; Pengurus Baru</h2>
+        <p class="kecil">File Excel (.xlsx) atau CSV dengan kolom: <strong>Nama</strong>, <strong>No WA</strong>, <strong>Jenis</strong> (Anggota/Pengurus), <strong>Divisi</strong>.
+          <a href="#" id="unduhContoh">Unduh contoh format</a></p>
+        <input type="file" id="pilihFile" accept=".xlsx,.xls,.csv">
+        <div id="pratinjau" hidden>
+          <p id="infoPratinjau"></p>
+          <div class="tabel-gulir">
+            <table class="tabel" id="tabelPratinjau">
+              <thead><tr><th>Nama</th><th>No. WA</th><th>Jenis</th><th>Divisi</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button class="tombol" id="tombolUnggah">Unggah</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2e. Undang ke grup -->
+    <section>
+      <div class="panel">
+        <h2>5. Undang ke Grup WA <span class="lencana" id="jumlahBaru">0</span></h2>
+        <p class="kecil">Klik <strong>Undang</strong>: WhatsApp terbuka dengan pesan undangan dan link grup, lalu tekan kirim di WhatsApp.</p>
+        <div class="tabel-gulir">
+          <table class="tabel" id="tabelBaru">
+            <thead><tr><th>Nama</th><th>No. WA</th><th>Jenis</th><th>Divisi</th><th>Undangan</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button class="tombol tombol-bahaya" id="tombolKosongkan">Kosongkan Daftar</button>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 LDK Attadris UBBG &middot; Halaman Admin</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
