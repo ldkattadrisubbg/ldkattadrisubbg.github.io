@@ -193,6 +193,12 @@ footer {
   margin-top: 30px;
 }
 
+/* Link kecil ke halaman admin (khusus pengurus) */
+footer .link-admin {
+  color: #d9eadf;
+  font-size: 13px;
+}
+
 /* ===== TOMBOL WHATSAPP MELAYANG ===== */
 .tombol-wa {
   position: fixed;
