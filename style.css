@@ -253,7 +253,6 @@ footer .link-admin {
     bottom: 12px;
   }
 }
-
 /* ===== STATUS PENDAFTARAN ===== */
 /* Tombol saat pendaftaran ditutup */
 .tombol-mati {
@@ -421,4 +420,40 @@ button.tombol:disabled {
   .panel {
     padding: 14px;
   }
+}
+
+/* ===== LOGIN ADMIN: tombol mata di ujung kolom sandi ===== */
+.kolom-sandi {
+  position: relative;
+}
+.formulir .kolom-sandi input {
+  padding-right: 140px;
+}
+.formulir .tombol-mata {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background-color: #eef5f0;
+  color: #1b5e3a;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.formulir .tombol-mata:hover {
+  background-color: #dcebe1;
+}
+.formulir .tombol-mata[aria-pressed="true"] {
+  background-color: #1b5e3a;
+  color: #ffffff;
+}
+.info-pengguna {
+  color: #d9eadf;
+  font-size: 14px;
 }
