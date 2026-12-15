@@ -124,6 +124,7 @@ async function muatData() {
   }
   dataTerakhir = hasil;
   tampilkanStatus(hasil.status);
+  muatJadwal();
   $("linkAnggota").value = hasil.linkAnggota || "";
   $("linkPengurus").value = hasil.linkPengurus || "";
   tampilkanPendaftar(hasil.pendaftar || []);
@@ -142,6 +143,12 @@ function tampilkanStatus(status) {
 
 $("tombolStatus").addEventListener("click", async () => {
   const tombol = $("tombolStatus");
+  if (jadwalAktif) {
+    if (!confirm("Jadwal otomatis sedang aktif. Hapus jadwal dan atur status secara manual?")) return;
+    const hapus = await kirim("jadwal", { mulai: "", selesai: "" });
+    if (!hapus.ok) { pesan($("pesanPanel"), "gagal", hapus.pesan); return; }
+    tampilkanJadwal("", "");
+  }
   tombol.disabled = true;
   const hasil = await kirim("status", { status: tombol.dataset.ke });
   tombol.disabled = false;
@@ -150,6 +157,80 @@ $("tombolStatus").addEventListener("click", async () => {
     pesan($("pesanPanel"), "sukses", "Pendaftaran sekarang " + hasil.status + ".");
   } else {
     pesan($("pesanPanel"), "gagal", hasil.pesan);
+  }
+});
+
+
+/* ---------- 2b. JADWAL OTOMATIS ---------- */
+let jadwalAktif = false;
+
+// "2026-12-20T08:00" (WIB) <-> objek Date
+function dariTeksWib(teks) { return new Date(teks + ":00+07:00"); }
+function keTeksWib(tanggal) { return new Date(tanggal.getTime() + 7 * 3600000).toISOString().slice(0, 16); }
+
+function tulisWib(teks) {
+  return dariTeksWib(teks).toLocaleString("id-ID", {
+    timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long",
+    year: "numeric", hour: "2-digit", minute: "2-digit"
+  }) + " WIB";
+}
+
+function tampilkanJadwal(mulai, selesai) {
+  jadwalAktif = Boolean(mulai && selesai);
+  $("jadwalMulai").value = mulai;
+  $("jadwalSelesai").value = selesai;
+  $("infoJadwal").textContent = jadwalAktif
+    ? "Jadwal aktif: " + tulisWib(mulai) + " sampai " + tulisWib(selesai) + "."
+    : "Belum ada jadwal. Status diatur manual dengan tombol di atas.";
+  $("infoJadwal").className = jadwalAktif ? "info-jadwal aktif" : "info-jadwal";
+}
+
+async function muatJadwal() {
+  try {
+    const data = await (await fetch(URL_SCRIPT)).json();
+    tampilkanJadwal((data.mulai || "").slice(0, 16), (data.selesai || "").slice(0, 16));
+  } catch (err) {
+    $("infoJadwal").textContent = "Jadwal tidak bisa dimuat.";
+  }
+}
+
+function hitungSelesai() {
+  const mulai = $("jadwalMulai").value;
+  const lama = Number($("lamaAngka").value);
+  if (!mulai || !(lama > 0)) return;
+  const jam = lama * Number($("lamaSatuan").value);
+  $("jadwalSelesai").value = keTeksWib(new Date(dariTeksWib(mulai).getTime() + jam * 3600000));
+}
+["jadwalMulai", "lamaAngka", "lamaSatuan"].forEach((id) => $(id).addEventListener("input", hitungSelesai));
+$("lamaSatuan").addEventListener("change", hitungSelesai);
+
+$("formJadwal").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const mulai = $("jadwalMulai").value;
+  const selesai = $("jadwalSelesai").value;
+  if (dariTeksWib(selesai) <= dariTeksWib(mulai)) {
+    pesan($("pesanPanel"), "gagal", "Waktu selesai harus setelah waktu mulai.");
+    return;
+  }
+  const hasil = await kirim("jadwal", { mulai: mulai, selesai: selesai });
+  if (hasil.ok) {
+    tampilkanJadwal(mulai, selesai);
+    tampilkanStatus(hasil.status);
+    pesan($("pesanPanel"), "sukses", "Jadwal tersimpan. Pendaftaran sekarang " + hasil.status + ".");
+  } else {
+    pesan($("pesanPanel"), "gagal", hasil.pesan || "Jadwal gagal disimpan.");
+  }
+});
+
+$("hapusJadwal").addEventListener("click", async () => {
+  if (!confirm("Hapus jadwal otomatis? Setelah itu status diatur manual.")) return;
+  const hasil = await kirim("jadwal", { mulai: "", selesai: "" });
+  if (hasil.ok) {
+    tampilkanJadwal("", "");
+    tampilkanStatus(hasil.status);
+    pesan($("pesanPanel"), "sukses", "Jadwal dihapus.");
+  } else {
+    pesan($("pesanPanel"), "gagal", hasil.pesan || "Jadwal gagal dihapus.");
   }
 });
 

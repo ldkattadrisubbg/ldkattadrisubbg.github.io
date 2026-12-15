@@ -55,6 +55,28 @@
         <p>Sekarang: <strong id="teksStatus">-</strong></p>
         <button class="tombol" id="tombolStatus">-</button>
         <p class="kecil">Saat ditutup, tombol "Daftar Sekarang" di Beranda berubah abu-abu dan formulir tidak bisa diisi.</p>
+
+        <h3 class="sub-judul">Jadwal Otomatis</h3>
+        <p class="kecil">Atur kapan pendaftaran buka dan tutup sendiri (waktu WIB). Selama jadwal aktif, status mengikuti jadwal.</p>
+        <p id="infoJadwal" class="info-jadwal">Belum ada jadwal.</p>
+        <form id="formJadwal" class="formulir polos">
+          <label for="jadwalMulai">Mulai (tanggal &amp; jam)</label>
+          <input type="datetime-local" id="jadwalMulai" required>
+          <label for="lamaAngka">Lama pendaftaran</label>
+          <div class="baris-lama">
+            <input type="number" id="lamaAngka" min="1" max="999" value="3">
+            <select id="lamaSatuan">
+              <option value="24">hari</option>
+              <option value="1">jam</option>
+            </select>
+          </div>
+          <label for="jadwalSelesai">Selesai (terisi otomatis, bisa diubah)</label>
+          <input type="datetime-local" id="jadwalSelesai" required>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol">Simpan Jadwal</button>
+            <button type="button" class="tombol tombol-abu" id="hapusJadwal">Hapus Jadwal</button>
+          </div>
+        </form>
       </div>
     </section>
 

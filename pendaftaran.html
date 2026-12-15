@@ -36,68 +36,86 @@
     <!-- Kotak pesan: muncul saat pendaftaran ditutup / berhasil / gagal -->
     <div id="infoPendaftaran" class="pesan" hidden></div>
 
+    <!-- Hitung mundur jadwal pendaftaran -->
+    <div id="hitungMundur" class="hitung-mundur" hidden></div>
+
     <form id="formDaftar" class="formulir">
 
-      <label for="nama">Nama Lengkap</label>
-      <input type="text" id="nama" name="nama" maxlength="100" required>
-
-      <label for="nim">NIM</label>
-      <input type="text" id="nim" name="nim" maxlength="30" required>
-
-      <label for="prodi">Program Studi</label>
-      <input type="text" id="prodi" name="prodi" maxlength="100" required>
-
-      <label for="leting">Leting / Angkatan</label>
-      <input type="text" id="leting" name="leting" placeholder="2025" maxlength="10" required>
-
-      <label for="hp">Nomor WhatsApp</label>
-      <input type="tel" id="hp" name="hp" placeholder="08xxxxxxxxxx" maxlength="20" required>
-
-      <label for="jenis">Daftar Sebagai</label>
-      <select id="jenis" name="jenis" required>
-        <option value="">-- Pilih --</option>
-        <option>Anggota</option>
-        <option>Pengurus</option>
-      </select>
-
-      <label for="divisi">Divisi Pilihan (khusus pengurus)</label>
-      <select id="divisi" name="divisi">
-        <option value="-">-- Tidak ada --</option>
-        <option>Humas</option>
-        <option>BPSDM</option>
-        <option>Syiar &amp; Dakwah</option>
-        <option>Infokom</option>
-      </select>
-
-      <label for="alasan">Alasan Bergabung</label>
-      <textarea id="alasan" name="alasan" rows="4" maxlength="1000" required></textarea>
-
-      <!-- INFAK PENDAFTARAN -->
-      <div class="kotak-infak" id="kotakInfak">
-        <p class="judul-infak">Infak Pendaftaran: Rp10.000</p>
-        <p>Infak digunakan untuk kegiatan LDK Attadris. Transfer ke:</p>
-        <p class="rekening">
-          <span>SeaBank - No. Rekening</span>
-          <strong id="noRekening">901226494310</strong>
-          <span>a.n. Siti Masyithoh Al Ghina</span>
-        </p>
-        <button type="button" class="tombol-salin" id="salinRekening">Salin No. Rekening</button>
+      <!-- PILIHAN: Anggota Baru atau Calon Pengurus Baru -->
+      <p class="label-pilih">Daftar Sebagai</p>
+      <div class="pilih-jenis">
+        <label class="kartu-jenis">
+          <input type="radio" name="jenis" value="Anggota" required>
+          <span class="judul-jenis">Anggota Baru</span>
+          <span class="ket-jenis">Infak Rp10.000</span>
+        </label>
+        <label class="kartu-jenis">
+          <input type="radio" name="jenis" value="Pengurus">
+          <span class="judul-jenis">Calon Pengurus Baru</span>
+          <span class="ket-jenis">Lampirkan SS grup LDK</span>
+        </label>
       </div>
 
-      <!-- Khusus calon pengurus (muncul jika pilih Pengurus) -->
-      <div class="kotak-infak" id="kotakPengurus" hidden>
-        <p class="judul-infak">Khusus Calon Pengurus</p>
-        <p>Calon pengurus tidak perlu infak. Lampirkan <strong>screenshot bukti kamu sudah bergabung di grup WhatsApp LDK Attadris (umum)</strong>.</p>
+      <!-- Isian muncul setelah memilih salah satu -->
+      <div id="isiFormulir" hidden>
+
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" name="nama" maxlength="100" required>
+
+        <label for="nim">NIM</label>
+        <input type="text" id="nim" name="nim" maxlength="30" required>
+
+        <label for="prodi">Program Studi</label>
+        <input type="text" id="prodi" name="prodi" maxlength="100" required>
+
+        <label for="leting">Leting / Angkatan</label>
+        <input type="text" id="leting" name="leting" placeholder="2025" maxlength="10" required>
+
+        <label for="hp">Nomor WhatsApp</label>
+        <input type="tel" id="hp" name="hp" placeholder="08xxxxxxxxxx" maxlength="20" required>
+
+        <!-- Khusus calon pengurus -->
+        <div id="bagianDivisi" hidden>
+          <label for="divisi">Divisi Pilihan</label>
+          <select id="divisi" name="divisi">
+            <option value="">-- Pilih Divisi --</option>
+            <option>Humas</option>
+            <option>BPSDM</option>
+            <option>Syiar &amp; Dakwah</option>
+            <option>Infokom</option>
+          </select>
+        </div>
+
+        <label for="alasan">Alasan Bergabung</label>
+        <textarea id="alasan" name="alasan" rows="4" maxlength="1000" required></textarea>
+
+        <!-- Khusus anggota baru: infak -->
+        <div class="kotak-infak" id="kotakInfak">
+          <p class="judul-infak">Infak Pendaftaran: Rp10.000</p>
+          <p>Infak digunakan untuk kegiatan LDK Attadris. Transfer ke:</p>
+          <p class="rekening">
+            <span>SeaBank - No. Rekening</span>
+            <strong id="noRekening">901226494310</strong>
+            <span>a.n. Siti Masyithoh Al Ghina</span>
+          </p>
+          <button type="button" class="tombol-salin" id="salinRekening">Salin No. Rekening</button>
+        </div>
+
+        <!-- Khusus calon pengurus: SS grup -->
+        <div class="kotak-infak" id="kotakPengurus" hidden>
+          <p class="judul-infak">Khusus Calon Pengurus</p>
+          <p>Calon pengurus tidak perlu infak. Lampirkan <strong>screenshot bukti kamu sudah bergabung di grup WhatsApp LDK Attadris (umum)</strong>.</p>
+        </div>
+
+        <label for="bukti" id="labelBukti">Bukti Transfer Infak (foto / screenshot)</label>
+        <input type="file" id="bukti" accept="image/*" required>
+        <img id="pratinjauBukti" class="pratinjau-bukti" alt="Pratinjau bukti" hidden>
+
+        <!-- Jebakan bot: kolom ini disembunyikan, manusia tidak mengisinya -->
+        <input type="text" name="website" class="jebakan" tabindex="-1" autocomplete="off">
+
+        <button type="submit" class="tombol" id="tombolKirim">Kirim Pendaftaran</button>
       </div>
-
-      <label for="bukti" id="labelBukti">Bukti Transfer Infak (foto / screenshot)</label>
-      <input type="file" id="bukti" accept="image/*" required>
-      <img id="pratinjauBukti" class="pratinjau-bukti" alt="Pratinjau bukti transfer" hidden>
-
-      <!-- Jebakan bot: kolom ini disembunyikan, manusia tidak mengisinya -->
-      <input type="text" name="website" class="jebakan" tabindex="-1" autocomplete="off">
-
-      <button type="submit" class="tombol" id="tombolKirim">Kirim Pendaftaran</button>
     </form>
   </section>
 

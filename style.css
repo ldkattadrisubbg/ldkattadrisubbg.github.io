@@ -499,3 +499,108 @@ button.tombol:disabled {
   border: 1px solid #ccc;
   border-radius: 6px;
 }
+
+/* ===== PILIHAN ANGGOTA / CALON PENGURUS ===== */
+.label-pilih {
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+.pilih-jenis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.kartu-jenis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 10px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+.formulir .kartu-jenis {
+  display: flex;
+  margin: 0;
+  font-weight: normal;
+}
+.formulir .kartu-jenis input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.judul-jenis {
+  font-weight: bold;
+  font-size: 16px;
+  color: #1b5e3a;
+}
+.ket-jenis {
+  font-size: 13px;
+  color: #555;
+}
+.kartu-jenis:hover {
+  border-color: #1b5e3a;
+}
+.kartu-jenis.terpilih {
+  border-color: #1b5e3a;
+  background-color: #1b5e3a;
+}
+.kartu-jenis.terpilih .judul-jenis,
+.kartu-jenis.terpilih .ket-jenis {
+  color: #ffffff;
+}
+.kartu-jenis:has(input:focus-visible) {
+  outline: 3px solid #8bc4a0;
+}
+
+/* ===== JADWAL & HITUNG MUNDUR ===== */
+.hitung-mundur {
+  max-width: 500px;
+  margin-bottom: 15px;
+  padding: 12px 16px;
+  background-color: #1b5e3a;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+.hitung-beranda {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #1b5e3a;
+}
+.sub-judul {
+  margin-top: 22px;
+  color: #1b5e3a;
+}
+.info-jadwal {
+  padding: 10px 12px;
+  background-color: #f3f3f3;
+  border-radius: 6px;
+}
+.info-jadwal.aktif {
+  background-color: #e6f4ea;
+  color: #1b5e3a;
+  font-weight: bold;
+}
+.baris-lama {
+  display: flex;
+  gap: 8px;
+}
+.formulir .baris-lama input,
+.formulir .baris-lama select {
+  width: auto;
+  flex: 1;
+}
+.baris-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.formulir .tombol-abu {
+  background-color: #6b7d72;
+}
