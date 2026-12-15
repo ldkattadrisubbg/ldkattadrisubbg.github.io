@@ -52,8 +52,25 @@ async function aturFormulir() {
     tombolKirim.disabled = true;
     tombolKirim.textContent = "Mengirim...";
 
+    const fileBukti = document.getElementById("bukti").files[0];
+    if (!fileBukti || !fileBukti.type.startsWith("image/")) {
+      tampilkanPesan(kotakInfo, "gagal", "Lampirkan foto/screenshot bukti transfer infak dulu ya.");
+      tombolKirim.disabled = false;
+      tombolKirim.textContent = "Kirim Pendaftaran";
+      return;
+    }
+
     const data = new URLSearchParams(new FormData(form));
     data.append("aksi", "daftar");
+
+    try {
+      data.append("bukti", await kecilkanGambar(fileBukti));
+    } catch (err) {
+      tampilkanPesan(kotakInfo, "gagal", "Foto bukti tidak bisa dibaca. Coba pakai screenshot lain.");
+      tombolKirim.disabled = false;
+      tombolKirim.textContent = "Kirim Pendaftaran";
+      return;
+    }
 
     try {
       const respon = await fetch(URL_SCRIPT, { method: "POST", body: data });
@@ -61,6 +78,7 @@ async function aturFormulir() {
 
       if (hasil.ok) {
         form.reset();
+        document.getElementById("pratinjauBukti").hidden = true;
         form.hidden = true;
         tampilkanPesan(kotakInfo, "sukses",
           "Alhamdulillah, pendaftaranmu sudah kami terima. Setelah seleksi, pengurus BPSDM akan mengirim link grup WhatsApp ke nomormu. Pastikan nomor WA yang kamu isi aktif ya.");
@@ -78,6 +96,55 @@ async function aturFormulir() {
 }
 
 
+/* ---------- Bukti transfer infak ---------- */
+// Foto diperkecil (maks 1280 px) supaya cepat terkirim dari HP
+function kecilkanGambar(file) {
+  return new Promise(function (berhasil, gagal) {
+    const gambar = new Image();
+    const alamat = URL.createObjectURL(file);
+    gambar.onload = function () {
+      const skala = Math.min(1, 1280 / Math.max(gambar.width, gambar.height));
+      const kanvas = document.createElement("canvas");
+      kanvas.width = Math.round(gambar.width * skala);
+      kanvas.height = Math.round(gambar.height * skala);
+      kanvas.getContext("2d").drawImage(gambar, 0, 0, kanvas.width, kanvas.height);
+      URL.revokeObjectURL(alamat);
+      berhasil(kanvas.toDataURL("image/jpeg", 0.8));
+    };
+    gambar.onerror = function () { URL.revokeObjectURL(alamat); gagal(); };
+    gambar.src = alamat;
+  });
+}
+
+function aturBukti() {
+  const input = document.getElementById("bukti");
+  const pratinjau = document.getElementById("pratinjauBukti");
+  const salin = document.getElementById("salinRekening");
+  if (!input) return;
+
+  input.addEventListener("change", function () {
+    const file = input.files[0];
+    if (file && file.type.startsWith("image/")) {
+      pratinjau.src = URL.createObjectURL(file);
+      pratinjau.hidden = false;
+    } else {
+      pratinjau.hidden = true;
+    }
+  });
+
+  salin.addEventListener("click", async function () {
+    const nomor = document.getElementById("noRekening").textContent;
+    try {
+      await navigator.clipboard.writeText(nomor);
+      salin.textContent = "Tersalin \u2713";
+    } catch (err) {
+      salin.textContent = "Salin manual: " + nomor;
+    }
+    setTimeout(function () { salin.textContent = "Salin No. Rekening"; }, 2500);
+  });
+}
+
+
 function tampilkanPesan(kotak, jenis, teks) {
   if (!kotak) return;
   kotak.className = "pesan pesan-" + jenis;
@@ -88,3 +155,4 @@ function tampilkanPesan(kotak, jenis, teks) {
 
 aturTombolDaftar();
 aturFormulir();
+aturBukti();

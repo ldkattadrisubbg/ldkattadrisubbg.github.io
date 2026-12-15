@@ -112,6 +112,8 @@ async function bukaPanel() {
   tampilkanPengguna();
   await muatData();
 }
+
+
 /* ---------- Ambil semua data lalu tampilkan ---------- */
 async function muatData() {
   const hasil = await kirim("data");
@@ -183,7 +185,7 @@ function tampilkanPendaftar(daftar) {
   $("jumlahPendaftar").textContent = daftar.length;
   if (daftar.length === 0) {
     const tr = document.createElement("tr");
-    isiSel(tr, "Belum ada pendaftar.").colSpan = 9;
+    isiSel(tr, "Belum ada pendaftar.").colSpan = 10;
     tbody.appendChild(tr);
     return;
   }
@@ -191,9 +193,22 @@ function tampilkanPendaftar(daftar) {
     const tr = document.createElement("tr");
     [d.waktu, d.nama, d.nim, d.prodi, d.leting, d.hp, d.jenis, d.divisi, d.alasan]
       .forEach((nilai) => isiSel(tr, nilai));
+    const selBukti = isiSel(tr, "");
+    if (/^https:\/\/drive\.google\.com\//.test(d.bukti || "")) {
+      const link = document.createElement("a");
+      link.href = d.bukti;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Lihat";
+      selBukti.appendChild(link);
+    } else {
+      selBukti.textContent = "Belum ada";
+    }
     tbody.appendChild(tr);
   });
 }
+
+
 /* ---------- 5. UNGGAH FILE EXCEL / CSV ---------- */
 $("pilihFile").addEventListener("change", async (e) => {
   const file = e.target.files[0];
@@ -279,7 +294,7 @@ function susunData(tabel) {
   });
   let iNama = cari(["nama"]);
   let iHp = cari(["wa", "whatsapp", "hp", "telepon", "telp", "nomor"]);
-   let iJenis = cari(["jenis", "sebagai", "status", "jabatan"]);
+  let iJenis = cari(["jenis", "sebagai", "status", "jabatan"]);
   let iDivisi = cari(["divisi", "bidang"]);
   if (iNama < 0 || iHp < 0) { iNama = 0; iHp = 1; iJenis = 2; iDivisi = 3; }
 
@@ -298,6 +313,7 @@ function nomorHpValid(hp) {
   const angka = String(hp).replace(/[^0-9]/g, "");
   return /^(08|628|8)[0-9]{7,13}$/.test(angka);
 }
+
 $("tombolUnggah").addEventListener("click", async () => {
   const tombol = $("tombolUnggah");
   tombol.disabled = true;
@@ -324,6 +340,8 @@ $("unduhContoh").addEventListener("click", (e) => {
   a.download = "Contoh Daftar Anggota Baru.csv";
   a.click();
 });
+
+
 /* ---------- 6. UNDANG KE GRUP WA ---------- */
 function rapikanNomor(nomor) {
   let n = String(nomor || "").replace(/[^0-9]/g, "");
@@ -359,6 +377,7 @@ function tampilkanAnggotaBaru(daftar) {
     tbody.appendChild(tr);
   });
 }
+
 async function undang(d, tombol, keterangan) {
   const pengurus = d.jenis === "Pengurus";
   const link = pengurus ? dataTerakhir.linkPengurus : dataTerakhir.linkAnggota;

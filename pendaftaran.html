@@ -72,6 +72,22 @@
       <label for="alasan">Alasan Bergabung</label>
       <textarea id="alasan" name="alasan" rows="4" maxlength="1000" required></textarea>
 
+      <!-- INFAK PENDAFTARAN -->
+      <div class="kotak-infak">
+        <p class="judul-infak">Infak Pendaftaran: Rp10.000</p>
+        <p>Infak digunakan untuk kegiatan LDK Attadris. Transfer ke:</p>
+        <p class="rekening">
+          <span>SeaBank - No. Rekening</span>
+          <strong id="noRekening">901226494310</strong>
+          <span>a.n. Siti Masyithoh Al Ghina</span>
+        </p>
+        <button type="button" class="tombol-salin" id="salinRekening">Salin No. Rekening</button>
+      </div>
+
+      <label for="bukti">Bukti Transfer Infak (foto / screenshot)</label>
+      <input type="file" id="bukti" accept="image/*" required>
+      <img id="pratinjauBukti" class="pratinjau-bukti" alt="Pratinjau bukti transfer" hidden>
+
       <!-- Jebakan bot: kolom ini disembunyikan, manusia tidak mengisinya -->
       <input type="text" name="website" class="jebakan" tabindex="-1" autocomplete="off">
 
