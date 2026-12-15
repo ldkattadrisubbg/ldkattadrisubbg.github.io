@@ -73,7 +73,7 @@
       <textarea id="alasan" name="alasan" rows="4" maxlength="1000" required></textarea>
 
       <!-- INFAK PENDAFTARAN -->
-      <div class="kotak-infak">
+      <div class="kotak-infak" id="kotakInfak">
         <p class="judul-infak">Infak Pendaftaran: Rp10.000</p>
         <p>Infak digunakan untuk kegiatan LDK Attadris. Transfer ke:</p>
         <p class="rekening">
@@ -84,7 +84,13 @@
         <button type="button" class="tombol-salin" id="salinRekening">Salin No. Rekening</button>
       </div>
 
-      <label for="bukti">Bukti Transfer Infak (foto / screenshot)</label>
+      <!-- Khusus calon pengurus (muncul jika pilih Pengurus) -->
+      <div class="kotak-infak" id="kotakPengurus" hidden>
+        <p class="judul-infak">Khusus Calon Pengurus</p>
+        <p>Calon pengurus tidak perlu infak. Lampirkan <strong>screenshot bukti kamu sudah bergabung di grup WhatsApp LDK Attadris (umum)</strong>.</p>
+      </div>
+
+      <label for="bukti" id="labelBukti">Bukti Transfer Infak (foto / screenshot)</label>
       <input type="file" id="bukti" accept="image/*" required>
       <img id="pratinjauBukti" class="pratinjau-bukti" alt="Pratinjau bukti transfer" hidden>
 

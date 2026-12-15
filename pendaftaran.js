@@ -54,7 +54,10 @@ async function aturFormulir() {
 
     const fileBukti = document.getElementById("bukti").files[0];
     if (!fileBukti || !fileBukti.type.startsWith("image/")) {
-      tampilkanPesan(kotakInfo, "gagal", "Lampirkan foto/screenshot bukti transfer infak dulu ya.");
+      const pesanBukti = document.getElementById("jenis").value === "Pengurus"
+        ? "Lampirkan screenshot bukti sudah bergabung di grup WA LDK dulu ya."
+        : "Lampirkan foto/screenshot bukti transfer infak dulu ya.";
+      tampilkanPesan(kotakInfo, "gagal", pesanBukti);
       tombolKirim.disabled = false;
       tombolKirim.textContent = "Kirim Pendaftaran";
       return;
@@ -79,6 +82,7 @@ async function aturFormulir() {
       if (hasil.ok) {
         form.reset();
         document.getElementById("pratinjauBukti").hidden = true;
+        sesuaikanBukti();
         form.hidden = true;
         tampilkanPesan(kotakInfo, "sukses",
           "Alhamdulillah, pendaftaranmu sudah kami terima. Setelah seleksi, pengurus BPSDM akan mengirim link grup WhatsApp ke nomormu. Pastikan nomor WA yang kamu isi aktif ya.");
@@ -116,11 +120,26 @@ function kecilkanGambar(file) {
   });
 }
 
+// Anggota: bukti transfer infak. Pengurus: screenshot sudah masuk grup WA LDK
+function sesuaikanBukti() {
+  const jenis = document.getElementById("jenis");
+  if (!jenis) return;
+  const pengurus = jenis.value === "Pengurus";
+  document.getElementById("kotakInfak").hidden = pengurus;
+  document.getElementById("kotakPengurus").hidden = !pengurus;
+  document.getElementById("labelBukti").textContent = pengurus
+    ? "Screenshot Bukti Sudah Masuk Grup WA LDK"
+    : "Bukti Transfer Infak (foto / screenshot)";
+}
+
 function aturBukti() {
   const input = document.getElementById("bukti");
   const pratinjau = document.getElementById("pratinjauBukti");
   const salin = document.getElementById("salinRekening");
   if (!input) return;
+
+  document.getElementById("jenis").addEventListener("change", sesuaikanBukti);
+  sesuaikanBukti();
 
   input.addEventListener("change", function () {
     const file = input.files[0];
